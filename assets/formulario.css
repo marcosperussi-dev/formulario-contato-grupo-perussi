@@ -1,0 +1,19 @@
+.fcgp-form{max-width:640px;margin:0 auto;font-family:inherit}
+.fcgp-honeypot{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.fcgp-campo-form{margin:0 0 16px}
+.fcgp-rotulo{display:block;font-weight:600;margin:0 0 6px}
+.fcgp-form input[type=text],.fcgp-form input[type=email],.fcgp-form input[type=tel],
+.fcgp-form input[type=number],.fcgp-form input[type=date],.fcgp-form input[type=url],
+.fcgp-form textarea,.fcgp-form select{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #c9ced6;border-radius:8px;font-size:16px;background:#fff;color:#1d2327}
+.fcgp-form textarea{resize:vertical}
+.fcgp-check{display:flex;gap:8px;align-items:flex-start;margin:6px 0;cursor:pointer}
+.fcgp-check input{margin-top:3px}
+.fcgp-botao{display:inline-block;padding:12px 28px;border:0;border-radius:8px;background:#1B2F5A;color:#fff;font-size:16px;font-weight:600;cursor:pointer}
+.fcgp-botao:hover{opacity:.92}
+.fcgp-botao[disabled]{opacity:.6;cursor:wait}
+.fcgp-mensagem{display:none;margin:0 0 16px;padding:12px 14px;border-radius:8px}
+.fcgp-mensagem.fcgp-sucesso{display:block;background:#e6f4ea;color:#14532d;border:1px solid #a3d9b1}
+.fcgp-mensagem.fcgp-erro{display:block;background:#fdecec;color:#7f1d1d;border:1px solid #f3b3b3}
+@media(max-width:600px){.fcgp-botao{width:100%}}
+.fcgp-ajuda { display: block; margin-top: 4px; font-size: 0.85em; opacity: 0.75; }
+.fcgp-campo-form input[type="file"] { width: 100%; }
