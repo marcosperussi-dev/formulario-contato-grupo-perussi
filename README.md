@@ -1,5 +1,8 @@
 # Formulário de Contato – Grupo Perussi
 
+
+![Tela do plugin](screenshots/formulario-contato-grupo-perussi.png)
+
 Plugin WordPress para criar **vários formulários de contato** no painel, cada um com seus campos, remetente e destinatários.
 
 - Construtor de campos: texto, e-mail, telefone/WhatsApp, texto longo, select, radio, checkbox, número, data, URL, **arquivo (anexo)** e aceite LGPD
