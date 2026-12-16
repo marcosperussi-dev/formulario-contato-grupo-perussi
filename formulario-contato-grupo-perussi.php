@@ -3,7 +3,7 @@
  * Plugin Name:       Formulário de Contato Grupo Perussi
  * Plugin URI:        https://grupoperussi.cloud
  * Description:       Construtor de formulários de contato: crie os campos no painel, defina remetente, vários e-mails e números de WhatsApp que recebem cada envio, com ou sem anexo. O envio fica registrado no painel, vai por e-mail e por WhatsApp — não tem como perder a mensagem.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Author:            Marcos Perussi
  * Author URI:        https://grupoperussi.cloud
  * License:           GPL v2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('FCGP_VERSION', '1.1.0');
+define('FCGP_VERSION', '1.1.1');
 define('FCGP_DIR', plugin_dir_path(__FILE__));
 define('FCGP_URL', plugin_dir_url(__FILE__));
 
@@ -959,6 +959,15 @@ function fcgp_ajax_enviar() {
     if (!empty($_POST['fcgp_website'])) {
         wp_send_json_success(array('mensagem' => $form->mensagem_sucesso ?: 'Mensagem enviada com sucesso!'));
     }
+
+    // Limite por IP: no máximo 5 envios por hora (proteção contra spam/abuso).
+    $ip = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : '';
+    $chave_limite = 'fcgp_limite_' . md5($ip);
+    $tentativas = (int) get_transient($chave_limite);
+    if ($tentativas >= 5) {
+        wp_send_json_error(array('mensagem' => 'Você já enviou várias mensagens. Aguarde um pouco e tente novamente.'), 429);
+    }
+    set_transient($chave_limite, $tentativas + 1, HOUR_IN_SECONDS);
 
     $brutos = isset($_POST['campos']) && is_array($_POST['campos']) ? wp_unslash($_POST['campos']) : array();
     // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- cada valor é sanitizado por tipo abaixo.
